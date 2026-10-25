@@ -1,0 +1,14 @@
+services:
+  frontend:
+    build:
+      context: .
+    restart: unless-stopped
+    networks:
+      web:
+        aliases:
+          - tetris-frontend
+
+networks:
+  web:
+    external: true
+    name: smilecontraption-web
