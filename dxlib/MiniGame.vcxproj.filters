@@ -82,7 +82,7 @@
     <Filter Include="ソース ファイル\tetris\effect">
       <UniqueIdentifier>{6daf0381-3c02-46d1-8c63-52c14a1d18a9}</UniqueIdentifier>
     </Filter>
-    <Filter Include="ソース ファイル\tetris\evalution">
+    <Filter Include="ソース ファイル\tetris\evaluation">
       <UniqueIdentifier>{482b8a78-60f7-4009-a084-a264c17f4cc2}</UniqueIdentifier>
     </Filter>
     <Filter Include="ソース ファイル\tetris\game_end_checker">
@@ -93,6 +93,9 @@
     </Filter>
     <Filter Include="ソース ファイル\tetris\score_calculator">
       <UniqueIdentifier>{4be2c500-ae75-48ab-8589-11060f8b5c17}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\tetris\penalty">
+      <UniqueIdentifier>{87f902f1-6711-4486-86f9-64d5701d70ca}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -155,7 +158,7 @@
     <ClCompile Include="..\src\tetris_scene.cpp">
       <Filter>ソース ファイル\scenes\tetris_scene</Filter>
     </ClCompile>
-    <ClCompile Include="..\src\tetris_feild.cpp">
+    <ClCompile Include="..\src\tetris_field.cpp">
       <Filter>ソース ファイル\tetris</Filter>
     </ClCompile>
     <ClCompile Include="..\src\tetris_level.cpp">
@@ -215,6 +218,21 @@
     <ClCompile Include="..\src\battle_scene.cpp">
       <Filter>ソース ファイル\scenes\battle_scene</Filter>
     </ClCompile>
+    <ClCompile Include="..\src\battle_announce.cpp">
+      <Filter>ソース ファイル\tetris\render\ui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\game_end_checker_for_battle.cpp">
+      <Filter>ソース ファイル\tetris\game_end_checker</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\penalty_renderer.cpp">
+      <Filter>ソース ファイル\tetris\penalty</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\penalty_updater.cpp">
+      <Filter>ソース ファイル\tetris\penalty</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\score_calculator_for_battle.cpp">
+      <Filter>ソース ファイル\tetris\score_calculator</Filter>
+    </ClCompile>
     <ClCompile Include="..\src\setting_scene.cpp">
       <Filter>ソース ファイル\scenes\setting_scene</Filter>
     </ClCompile>
@@ -260,8 +278,8 @@
     <ClCompile Include="..\src\tetris_field_effect.cpp">
       <Filter>ソース ファイル\tetris\effect</Filter>
     </ClCompile>
-    <ClCompile Include="..\src\tetris_evalution_util.cpp">
-      <Filter>ソース ファイル\tetris\evalution</Filter>
+    <ClCompile Include="..\src\tetris_evaluation_util.cpp">
+      <Filter>ソース ファイル\tetris\evaluation</Filter>
     </ClCompile>
     <ClCompile Include="..\src\game_end_checker.cpp">
       <Filter>ソース ファイル\tetris\game_end_checker</Filter>
@@ -343,7 +361,7 @@
     <ClInclude Include="..\src\tetris_scene.h">
       <Filter>ソース ファイル\scenes\tetris_scene</Filter>
     </ClInclude>
-    <ClInclude Include="..\src\tetris_feild.h">
+    <ClInclude Include="..\src\tetris_field.h">
       <Filter>ソース ファイル\tetris</Filter>
     </ClInclude>
     <ClInclude Include="..\src\tetris_game_mode.h">
@@ -487,8 +505,8 @@
     <ClInclude Include="..\src\i_tetris_field_effect.h">
       <Filter>ソース ファイル\tetris\effect</Filter>
     </ClInclude>
-    <ClInclude Include="..\src\tetris_evalution_util.h">
-      <Filter>ソース ファイル\tetris\evalution</Filter>
+    <ClInclude Include="..\src\tetris_evaluation_util.h">
+      <Filter>ソース ファイル\tetris\evaluation</Filter>
     </ClInclude>
     <ClInclude Include="..\src\game_end_checker.h">
       <Filter>ソース ファイル\tetris\game_end_checker</Filter>
@@ -515,6 +533,21 @@
       <Filter>ソース ファイル\tetris\score_calculator</Filter>
     </ClInclude>
     <ClInclude Include="..\src\i_score_calculator.h">
+      <Filter>ソース ファイル\tetris\score_calculator</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\battle_announce.h">
+      <Filter>ソース ファイル\tetris\render\ui</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\game_end_checker_for_battle.h">
+      <Filter>ソース ファイル\tetris\game_end_checker</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\penalty_renderer.h">
+      <Filter>ソース ファイル\tetris\penalty</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\penalty_updater.h">
+      <Filter>ソース ファイル\tetris\penalty</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\score_calculator_for_battle.h">
       <Filter>ソース ファイル\tetris\score_calculator</Filter>
     </ClInclude>
   </ItemGroup>

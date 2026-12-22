@@ -219,9 +219,11 @@ int KeyEventHandler::GetPressingCount(const KeyGroup group) const {
   }
 
   // TouchPadƒAƒhƒIƒ“‚ðŽæ“¾‚·‚é.
+#if defined(SIV3D_COMPILE) || defined(__EMSCRIPTEN__)
   if (const int cnt = TouchPadAddon::pressedCount(group); 0 < cnt) {
     return cnt;
   }
+#endif  // defined(SIV3D_COMPILE) || defined(__EMSCRIPTEN__)
 
   return key_pressing_counter_[cast_code];
 }

@@ -205,7 +205,7 @@
     <Filter Include="Source Files\tetris\effect">
       <UniqueIdentifier>{52ee3848-f703-4745-8c77-6bcffebd4d58}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Source Files\tetris\evalution">
+    <Filter Include="Source Files\tetris\evaluation">
       <UniqueIdentifier>{22f9f5ca-ad01-4bbd-a756-d08301e0a77a}</UniqueIdentifier>
     </Filter>
     <Filter Include="Source Files\tetris\game_end_checker">
@@ -949,7 +949,7 @@
     <ClInclude Include="..\..\src\next_tetromino.h">
       <Filter>Source Files\tetris</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\src\tetris_feild.h">
+    <ClInclude Include="..\..\src\tetris_field.h">
       <Filter>Source Files\tetris</Filter>
     </ClInclude>
     <ClInclude Include="..\..\src\tetris_game_mode.h">
@@ -1063,8 +1063,8 @@
     <ClInclude Include="..\..\src\tetris_field_effect.h">
       <Filter>Source Files\tetris\effect</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\src\tetris_evalution_util.h">
-      <Filter>Source Files\tetris\evalution</Filter>
+    <ClInclude Include="..\..\src\tetris_evaluation_util.h">
+      <Filter>Source Files\tetris\evaluation</Filter>
     </ClInclude>
     <ClInclude Include="..\..\src\game_end_checker.h">
       <Filter>Source Files\tetris\game_end_checker</Filter>
@@ -1170,7 +1170,7 @@
     <ClCompile Include="..\..\src\next_tetromino.cpp">
       <Filter>Source Files\tetris</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\src\tetris_feild.cpp">
+    <ClCompile Include="..\..\src\tetris_field.cpp">
       <Filter>Source Files\tetris</Filter>
     </ClCompile>
     <ClCompile Include="..\..\src\tetris_level.cpp">
@@ -1275,8 +1275,8 @@
     <ClCompile Include="..\..\src\tetris_field_effect.cpp">
       <Filter>Source Files\tetris\effect</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\src\tetris_evalution_util.cpp">
-      <Filter>Source Files\tetris\evalution</Filter>
+    <ClCompile Include="..\..\src\tetris_evaluation_util.cpp">
+      <Filter>Source Files\tetris\evaluation</Filter>
     </ClCompile>
     <ClCompile Include="..\..\src\game_end_checker.cpp">
       <Filter>Source Files\tetris\game_end_checker</Filter>

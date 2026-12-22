@@ -211,7 +211,7 @@
     <Filter Include="Source Files\tetris\drop_count">
       <UniqueIdentifier>{38e607d3-9fc8-45eb-ae3c-3f8410bd1491}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Source Files\tetris\evalution">
+    <Filter Include="Source Files\tetris\evaluation">
       <UniqueIdentifier>{fc58a785-4ad8-4260-9c6b-f434f534a451}</UniqueIdentifier>
     </Filter>
     <Filter Include="Source Files\common\debug">
@@ -252,7 +252,7 @@
     <ClCompile Include="..\..\src\next_tetromino.cpp">
       <Filter>Source Files\tetris</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\src\tetris_feild.cpp">
+    <ClCompile Include="..\..\src\tetris_field.cpp">
       <Filter>Source Files\tetris</Filter>
     </ClCompile>
     <ClCompile Include="..\..\src\tetris_level.cpp">
@@ -399,8 +399,8 @@
     <ClCompile Include="..\..\src\drop_count_for_battle.cpp">
       <Filter>Source Files\tetris\drop_count</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\src\tetris_evalution_util.cpp">
-      <Filter>Source Files\tetris\evalution</Filter>
+    <ClCompile Include="..\..\src\tetris_evaluation_util.cpp">
+      <Filter>Source Files\tetris\evaluation</Filter>
     </ClCompile>
     <ClCompile Include="..\..\src\log_print.cpp">
       <Filter>Source Files\common\debug</Filter>
@@ -1121,7 +1121,7 @@
     <ClInclude Include="..\..\src\tetromino_type.h">
       <Filter>Source Files\tetris</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\src\tetris_feild.h">
+    <ClInclude Include="..\..\src\tetris_field.h">
       <Filter>Source Files\tetris</Filter>
     </ClInclude>
     <ClInclude Include="..\..\src\tetris_game_mode.h">
@@ -1316,8 +1316,8 @@
     <ClInclude Include="..\..\src\drop_count_for_battle.h">
       <Filter>Source Files\tetris\drop_count</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\src\tetris_evalution_util.h">
-      <Filter>Source Files\tetris\evalution</Filter>
+    <ClInclude Include="..\..\src\tetris_evaluation_util.h">
+      <Filter>Source Files\tetris\evaluation</Filter>
     </ClInclude>
     <ClInclude Include="..\..\src\log_print.h">
       <Filter>Source Files\common\debug</Filter>

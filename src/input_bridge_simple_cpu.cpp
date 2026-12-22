@@ -11,7 +11,7 @@
 
 #include "log_print.h"
 #include "my_assert.h"
-#include "tetris_evalution_util.h"
+#include "tetris_evaluation_util.h"
 
 namespace mytetris {
 

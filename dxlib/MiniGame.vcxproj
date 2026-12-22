@@ -22,6 +22,7 @@
     <ResourceCompile Include="Resource.rc" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="..\src\battle_announce.cpp" />
     <ClCompile Include="..\src\battle_scene.cpp" />
     <ClCompile Include="..\src\broken_block_renderer.cpp" />
     <ClCompile Include="..\src\debug_scene.cpp" />
@@ -36,6 +37,7 @@
     <ClCompile Include="..\src\fps_addon.cpp" />
     <ClCompile Include="..\src\fps_controller.cpp" />
     <ClCompile Include="..\src\game_end_checker.cpp" />
+    <ClCompile Include="..\src\game_end_checker_for_battle.cpp" />
     <ClCompile Include="..\src\game_end_checker_nothing.cpp" />
     <ClCompile Include="..\src\game_main_loop.cpp" />
     <ClCompile Include="..\src\hold_renderer.cpp" />
@@ -49,6 +51,8 @@
     <ClCompile Include="..\src\next_renderer.cpp" />
     <ClCompile Include="..\src\next_tetromino.cpp" />
     <ClCompile Include="..\src\pause_renderer.cpp" />
+    <ClCompile Include="..\src\penalty_renderer.cpp" />
+    <ClCompile Include="..\src\penalty_updater.cpp" />
     <ClCompile Include="..\src\render_util.cpp" />
     <ClCompile Include="..\src\resource_container.cpp" />
     <ClCompile Include="..\src\scene_change_executer.cpp" />
@@ -58,14 +62,15 @@
     <ClCompile Include="..\src\scene_stack.cpp" />
     <ClCompile Include="..\src\score_board_renderer.cpp" />
     <ClCompile Include="..\src\score_calculator.cpp" />
+    <ClCompile Include="..\src\score_calculator_for_battle.cpp" />
     <ClCompile Include="..\src\score_calculator_nothing.cpp" />
     <ClCompile Include="..\src\setting_back.cpp" />
     <ClCompile Include="..\src\setting_scene.cpp" />
     <ClCompile Include="..\src\setting_ui.cpp" />
     <ClCompile Include="..\src\system_main.cpp" />
     <ClCompile Include="..\src\tetris_announce.cpp" />
-    <ClCompile Include="..\src\tetris_evalution_util.cpp" />
-    <ClCompile Include="..\src\tetris_feild.cpp" />
+    <ClCompile Include="..\src\tetris_evaluation_util.cpp" />
+    <ClCompile Include="..\src\tetris_field.cpp" />
     <ClCompile Include="..\src\tetris_field_effect.cpp" />
     <ClCompile Include="..\src\tetris_field_effect_nothing.cpp" />
     <ClCompile Include="..\src\tetris_level.cpp" />
@@ -84,6 +89,7 @@
     <ClCompile Include="..\src\title_ui.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="..\src\battle_announce.h" />
     <ClInclude Include="..\src\battle_scene.h" />
     <ClInclude Include="..\src\broken_block_renderer.h" />
     <ClInclude Include="..\src\calc_util.h" />
@@ -100,6 +106,7 @@
     <ClInclude Include="..\src\fps_controller.h" />
     <ClInclude Include="..\src\game_const.h" />
     <ClInclude Include="..\src\game_end_checker.h" />
+    <ClInclude Include="..\src\game_end_checker_for_battle.h" />
     <ClInclude Include="..\src\game_end_checker_nothing.h" />
     <ClInclude Include="..\src\game_main_loop.h" />
     <ClInclude Include="..\src\game_setting_record.h" />
@@ -123,6 +130,8 @@
     <ClInclude Include="..\src\next_renderer.h" />
     <ClInclude Include="..\src\next_tetromino.h" />
     <ClInclude Include="..\src\pause_renderer.h" />
+    <ClInclude Include="..\src\penalty_renderer.h" />
+    <ClInclude Include="..\src\penalty_updater.h" />
     <ClInclude Include="..\src\render_anchor.h" />
     <ClInclude Include="..\src\render_util.h" />
     <ClInclude Include="..\src\resource_container.h" />
@@ -134,14 +143,15 @@
     <ClInclude Include="..\src\scene_stack.h" />
     <ClInclude Include="..\src\score_board_renderer.h" />
     <ClInclude Include="..\src\score_calculator.h" />
+    <ClInclude Include="..\src\score_calculator_for_battle.h" />
     <ClInclude Include="..\src\score_calculator_nothing.h" />
     <ClInclude Include="..\src\setting_back.h" />
     <ClInclude Include="..\src\setting_scene.h" />
     <ClInclude Include="..\src\setting_ui.h" />
     <ClInclude Include="..\src\system_main.h" />
     <ClInclude Include="..\src\tetris_announce.h" />
-    <ClInclude Include="..\src\tetris_evalution_util.h" />
-    <ClInclude Include="..\src\tetris_feild.h" />
+    <ClInclude Include="..\src\tetris_evaluation_util.h" />
+    <ClInclude Include="..\src\tetris_field.h" />
     <ClInclude Include="..\src\tetris_field_effect.h" />
     <ClInclude Include="..\src\tetris_field_effect_nothing.h" />
     <ClInclude Include="..\src\tetris_game_mode.h" />

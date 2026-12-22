@@ -162,8 +162,8 @@
     <ClCompile Include="..\..\src\setting_ui.cpp" />
     <ClCompile Include="..\..\src\system_main.cpp" />
     <ClCompile Include="..\..\src\tetris_announce.cpp" />
-    <ClCompile Include="..\..\src\tetris_evalution_util.cpp" />
-    <ClCompile Include="..\..\src\tetris_feild.cpp" />
+    <ClCompile Include="..\..\src\tetris_evaluation_util.cpp" />
+    <ClCompile Include="..\..\src\tetris_field.cpp" />
     <ClCompile Include="..\..\src\tetris_field_effect.cpp" />
     <ClCompile Include="..\..\src\tetris_field_effect_nothing.cpp" />
     <ClCompile Include="..\..\src\tetris_level.cpp" />
@@ -452,8 +452,8 @@
     <ClInclude Include="..\..\src\siv3d_touch.h" />
     <ClInclude Include="..\..\src\system_main.h" />
     <ClInclude Include="..\..\src\tetris_announce.h" />
-    <ClInclude Include="..\..\src\tetris_evalution_util.h" />
-    <ClInclude Include="..\..\src\tetris_feild.h" />
+    <ClInclude Include="..\..\src\tetris_evaluation_util.h" />
+    <ClInclude Include="..\..\src\tetris_field.h" />
     <ClInclude Include="..\..\src\tetris_field_effect.h" />
     <ClInclude Include="..\..\src\tetris_field_effect_nothing.h" />
     <ClInclude Include="..\..\src\tetris_game_mode.h" />
