@@ -1,14 +1,16 @@
-﻿#include "render_util.h"
+﻿#include "build_config.h"
 
-#if defined DXLIB_COMPILE
+#include "render_util.h"
+
+#if MYTETRIS_BUILD_DXLIB
 #include <DxLib.h>
-#elif defined SIV3D_COMPILE || defined(__EMSCRIPTEN__)
+#elif MYTETRIS_BUILD_SIV3D
 #include <Siv3D.hpp>
-#endif  // defined DXLIB_COMPILE
+#endif  // MYTETRIS_BUILD_DXLIB
 
 namespace mytetris {
 
-#if defined DXLIB_COMPILE
+#if MYTETRIS_BUILD_DXLIB
 
 void DrawRect(const float left, const float top, const float right,
               const float bottom, const unsigned int color, const bool fill) {
@@ -46,7 +48,7 @@ void DrawLineAlpha(float x1, float y1, float x2, float y2, unsigned int color,
   SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
 }
 
-#elif defined SIV3D_COMPILE || defined(__EMSCRIPTEN__)
+#elif MYTETRIS_BUILD_SIV3D
 
 //! @brief 0xRRGGBB形式の色から s3d::ColorF を生成する.
 //! internal な関数.
@@ -99,6 +101,6 @@ void DrawLineAlpha(const float x1, const float y1, const float x2,
   s3d::Line(x1, y1, x2, y2).draw(thickness, ColorFromUint32(color, alpha));
 }
 
-#endif  // defined DXLIB_COMPILE
+#endif  // MYTETRIS_BUILD_DXLIB
 
 }  // namespace mytetris

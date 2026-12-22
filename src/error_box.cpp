@@ -1,4 +1,6 @@
-#if defined DXLIB_COMPILE
+#include "build_config.h"
+
+#if MYTETRIS_BUILD_DXLIB
 #include "error_box.h"
 
 #include <DxLib.h>
@@ -11,4 +13,4 @@ void mytetris::ShowErrorBox(const std::string& message) {
 
 }  // namespace mytetris
 
-#endif  // defined DXLIB_COMPILE
+#endif  // MYTETRIS_BUILD_DXLIB

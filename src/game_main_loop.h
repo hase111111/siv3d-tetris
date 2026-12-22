@@ -7,6 +7,8 @@
 
 #pragma once
 
+#include "build_config.h"
+
 #include <memory>
 
 #include "fps_controller.h"
@@ -43,9 +45,9 @@ class GameMainLoop final {
   const std::shared_ptr<SceneStack> scene_stack_ptr_;
   SceneChangeExecuter scene_change_executer_;
 
-#if defined(DXLIB_COMPILE)
+#if MYTETRIS_BUILD_DXLIB
   FpsController fps_controller_{60};
-#endif  // defined(DXLIB_COMPILE)
+#endif  // MYTETRIS_BUILD_DXLIB
 
   int texture_count_{0};
 };

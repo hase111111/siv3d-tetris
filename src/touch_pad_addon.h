@@ -1,6 +1,8 @@
 #pragma once
 
-#if defined SIV3D_COMPILE || defined(__EMSCRIPTEN__)
+#include "build_config.h"
+
+#if MYTETRIS_BUILD_SIV3D
 
 #include <Siv3D.hpp>
 
@@ -18,11 +20,11 @@ class TouchPadAddon final : public IAddon {
  public:
   TouchPadAddon() { Init(); };
 
-#if defined(__EMSCRIPTEN__)
+#if MYTETRIS_BUILD_SIV3D_WEB
   bool update() override;
 #else
   void postPresent() override;
-#endif  // defined(__EMSCRIPTEN__)
+#endif  // MYTETRIS_BUILD_SIV3D_WEB
 
   void draw() const override;
 
@@ -43,4 +45,4 @@ class TouchPadAddon final : public IAddon {
 
 }  // namespace mytetris
 
-#endif  // defined SIV3D_COMPILE || defined(__EMSCRIPTEN__)
+#endif  // MYTETRIS_BUILD_SIV3D

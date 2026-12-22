@@ -4,9 +4,11 @@
 //! Released under the MIT license
 //! https://opensource.org/licenses/mit-license.php
 
+#include "build_config.h"
+
 #include "fps_controller.h"
 
-#if defined(DXLIB_COMPILE)
+#if MYTETRIS_BUILD_DXLIB
 #include <Dxlib.h>
 
 #include <cmath>
@@ -120,4 +122,4 @@ bool FpsController::TargetFpsIsValid() const {
 
 }  // namespace mytetris
 
-#endif  // defined(DXLIB_COMPILE)
+#endif  // MYTETRIS_BUILD_DXLIB

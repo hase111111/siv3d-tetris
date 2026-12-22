@@ -1,6 +1,8 @@
 #pragma once
 
-#if defined DXLIB_COMPILE
+#include "build_config.h"
+
+#if MYTETRIS_BUILD_DXLIB
 
 #include <string>
 
@@ -12,4 +14,4 @@ void ShowErrorBox(const std::string& message);
 
 }  // namespace mytetris
 
-#endif  // defined DXLIB_COMPILE
+#endif  // MYTETRIS_BUILD_DXLIB

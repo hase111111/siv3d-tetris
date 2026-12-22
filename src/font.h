@@ -1,5 +1,7 @@
 #pragma once
 
+#include "build_config.h"
+
 #include <memory>
 #include <string>
 #include <tuple>
@@ -20,20 +22,20 @@ class Font final {
  public:
   Font() = delete;
 
-#if defined DXLIB_COMPILE
+#if MYTETRIS_BUILD_DXLIB
 
   //! @brief フォントファイルをロードして Font クラスのインスタンスを生成する.
   //! @param file_name フォントファイルのパス. ロードに失敗するとアサート.
   Font(const std::string &file_name);
 
-#elif defined SIV3D_COMPILE || defined(__EMSCRIPTEN__)
+#elif MYTETRIS_BUILD_SIV3D
 
   //! @brief フォントファイルをロードして Font クラスのインスタンスを生成する.
   //! @param file_name フォントファイルのパス.
   //! @param font_size フォントサイズ.
   Font(const std::string &file_name, int font_size);
 
-#endif  // defined DXLIB_COMPILE
+#endif  // MYTETRIS_BUILD_DXLIB
 
   // コピー禁止.
   // ハンドルをもらってくる場合は FontView 経由で行う.
@@ -56,13 +58,13 @@ class Font final {
   std::tuple<int, int> GetRenderPos(RenderAnchor anchor, int width,
                                     int height) const;
 
-#if defined DXLIB_COMPILE
+#if MYTETRIS_BUILD_DXLIB
   inline int GetRawHandle() const { return handle_; }
   const int handle_;
-#elif defined SIV3D_COMPILE || defined(__EMSCRIPTEN__)
+#elif MYTETRIS_BUILD_SIV3D
   inline const std::string &GetRawHandle() const { return handle_; }
   const std::string handle_;
-#endif  // defined DXLIB_COMPILE
+#endif  // MYTETRIS_BUILD_DXLIB
 
   const int font_size_;
   static int count_;

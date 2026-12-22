@@ -1,16 +1,18 @@
+#include "build_config.h"
+
 #include "font_view.h"
 
-#if defined(DXLIB_COMPILE)
+#if MYTETRIS_BUILD_DXLIB
 #include <DxLib.h>
-#elif defined(SIV3D_COMPILE) || defined(__EMSCRIPTEN__)
+#elif MYTETRIS_BUILD_SIV3D
 #include <Siv3D.hpp>
-#endif  // defined(SIV3D_COMPILE) || defined(__EMSCRIPTEN__)
+#endif  // MYTETRIS_BUILD_SIV3D
 
 #include "my_assert.h"
 
 namespace mytetris {
 
-#if defined(DXLIB_COMPILE)
+#if MYTETRIS_BUILD_DXLIB
 
 FontView::FontView(const Font& font)
     : handle_(font.GetRawHandle()), font_size_(GetFontSizeToHandle(handle_)) {}
@@ -36,7 +38,7 @@ void FontView::DrawAlpha(const float x, const float y,
   SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
 }
 
-#elif defined(SIV3D_COMPILE) || defined(__EMSCRIPTEN__)
+#elif MYTETRIS_BUILD_SIV3D
 
 FontView::FontView(const Font& font, const int font_size)
     : handle_(font.GetRawHandle()), font_size_(font_size) {}
@@ -78,7 +80,7 @@ void FontView::DrawAlpha(const float x, const float y,
                               s3d::ColorF{1.0, static_cast<double>(alpha)});
 }
 
-#endif  // defined (SIV3D_COMPILE) || defined(__EMSCRIPTEN__)
+#endif  // MYTETRIS_BUILD_SIV3D
 
 std::tuple<int, int> FontView::GetRenderPos(const RenderAnchor anchor,
                                             const int width,

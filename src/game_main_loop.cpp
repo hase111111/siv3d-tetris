@@ -4,13 +4,15 @@
 //! Released under the MIT license
 //! https://opensource.org/licenses/mit-license.php
 
+#include "build_config.h"
+
 #include "game_main_loop.h"
 
-#if defined(DXLIB_COMPILE)
+#if MYTETRIS_BUILD_DXLIB
 #include <DxLib.h>
-#elif defined(SIV3D_COMPILE) || defined(__EMSCRIPTEN__)
+#elif MYTETRIS_BUILD_SIV3D
 #include <Siv3D.hpp>
-#endif  // defined(SIV3D_COMPILE) || defined(__EMSCRIPTEN__)
+#endif  // MYTETRIS_BUILD_SIV3D
 
 #include <utility>
 
@@ -40,15 +42,15 @@ GameMainLoop::GameMainLoop(
   DEBUG_ASSERT_NOT_NULL_PTR(scene_change_listener_ptr_);
   DEBUG_ASSERT_NOT_NULL_PTR(scene_stack_ptr_);
 
-#if defined(SIV3D_COMPILE) || defined(__EMSCRIPTEN__)
+#if MYTETRIS_BUILD_SIV3D
   // Addon登録.
   s3d::Addon::Register(U"FpsController", std::make_unique<FpsAddon>(60));
   // タッチパッドアドオンを登録.
   s3d::Addon::Register(U"TouchPad", std::make_unique<TouchPadAddon>());
-#endif  // defined(SIV3D_COMPILE) || defined(__EMSCRIPTEN__)
+#endif  // MYTETRIS_BUILD_SIV3D
 }
 
-#if defined(DXLIB_COMPILE)
+#if MYTETRIS_BUILD_DXLIB
 bool GameMainLoop::Loop() {
   // 入力を取得
   key_event_handler_ptr_->Update();
@@ -86,7 +88,7 @@ bool GameMainLoop::Loop() {
 
   return true;
 }
-#elif defined(SIV3D_COMPILE) || defined(__EMSCRIPTEN__)
+#elif MYTETRIS_BUILD_SIV3D
 bool GameMainLoop::Loop() {
   // 入力を取得
   key_event_handler_ptr_->Update();
@@ -108,7 +110,7 @@ bool GameMainLoop::Loop() {
 
   return true;
 }
-#endif  // defined(SIV3D_COMPILE) || defined(__EMSCRIPTEN__)
+#endif  // MYTETRIS_BUILD_SIV3D
 
 std::shared_ptr<SceneStack> GameMainLoop::InitializeSceneStack() const {
   // NULLチェック．
@@ -122,7 +124,7 @@ std::shared_ptr<SceneStack> GameMainLoop::InitializeSceneStack() const {
   resource_container->RegisterTexture(
       "wall.png", std::move(std::make_unique<Texture>("dat/img/wall.png")));
 
-#ifdef DXLIB_COMPILE
+#if MYTETRIS_BUILD_DXLIB
 
   auto tetromino = LoadDivideGraph("dat/img/blocks.png", 8, 2, 16, 20, 20);
   for (int i = 0; i < 16; ++i) {
@@ -135,7 +137,7 @@ std::shared_ptr<SceneStack> GameMainLoop::InitializeSceneStack() const {
   resource_container->RegisterFont(
       "small", std::move(std::make_unique<Font>("dat/font/JKGothic20.dft")));
 
-#elif defined SIV3D_COMPILE || defined(__EMSCRIPTEN__)
+#elif MYTETRIS_BUILD_SIV3D
 
   for (int i = 0; i < 16; ++i) {
     resource_container->RegisterTexture(
@@ -154,7 +156,7 @@ std::shared_ptr<SceneStack> GameMainLoop::InitializeSceneStack() const {
       "small", std::move(std::make_unique<Font>(
                    "dat/font/x10y12pxDonguriDuel.ttf", 20)));
 
-#endif  // defined DXLIB_COMPILE
+#endif  // MYTETRIS_BUILD_DXLIB
 
   auto scene_creator_ptr = std::make_unique<SceneCreator>(
       scene_change_listener_ptr_, key_event_handler_ptr_, resource_container,

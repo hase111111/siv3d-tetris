@@ -1,7 +1,9 @@
 #pragma once
 
+#include "build_config.h"
+
 #include <cassert>
-#ifndef __EMSCRIPTEN__
+#if !MYTETRIS_BUILD_SIV3D_WEB
 #include <source_location>
 #endif  // SIV3D_WEB_COMPILE
 #include <stdexcept>
@@ -21,7 +23,7 @@ void ErrorAssert(const std::string& conditional_expression,
 
 }  // namespace mytetris
 
-#ifndef __EMSCRIPTEN__
+#if !MYTETRIS_BUILD_SIV3D_WEB
 
 //! @brief エラーが発生したときにエラーメッセージを表示する．
 //! @param expression エラーが発生条件の式(文字列)

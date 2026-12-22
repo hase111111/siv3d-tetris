@@ -79,6 +79,7 @@
     <LibraryPath>$(SIV3D_0_6_6_WEB)\lib\freetype;$(SIV3D_0_6_6_WEB)\lib\giflib;$(SIV3D_0_6_6_WEB)\lib\harfbuzz;$(SIV3D_0_6_6_WEB)\lib\opencv;$(SIV3D_0_6_6_WEB)\lib\turbojpeg;$(SIV3D_0_6_6_WEB)\lib\webp;$(SIV3D_0_6_6_WEB)\lib\opus;$(SIV3D_0_6_6_WEB)\lib\tiff;$(SIV3D_0_6_6_WEB)\lib\png;$(SIV3D_0_6_6_WEB)\lib\zlib;$(SIV3D_0_6_6_WEB)\lib\SDL2;$(SIV3D_0_6_6_WEB)\lib</LibraryPath>
   </PropertyGroup>
   <ItemGroup>
+    <ClInclude Include="..\..\src\build_config.h" />
     <None Include="resources\engine\font\fontawesome\LICENSE.txt" />
     <None Include="resources\engine\font\fontawesome\fontawesome-brands.otf.zstdcmp" />
     <None Include="resources\engine\font\fontawesome\fontawesome-solid.otf.zstdcmp" />

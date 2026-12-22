@@ -1,10 +1,12 @@
+#include "build_config.h"
+
 #include "texture_view.h"
 
-#if defined DXLIB_COMPILE
+#if MYTETRIS_BUILD_DXLIB
 #include <DxLib.h>
-#elif defined SIV3D_COMPILE || defined(__EMSCRIPTEN__)
+#elif MYTETRIS_BUILD_SIV3D
 #include <Siv3D.hpp>
-#endif  // defined DXLIB_COMPILE
+#endif  // MYTETRIS_BUILD_DXLIB
 
 #include "my_assert.h"
 
@@ -14,14 +16,14 @@ TextureView::TextureView(const Texture& texture)
     : handle_(texture.GetRawHandle()) {}
 
 bool TextureView::IsValid() const {
-#if defined DXLIB_COMPILE
+#if MYTETRIS_BUILD_DXLIB
   return handle_ >= 0;
-#elif defined SIV3D_COMPILE || defined(__EMSCRIPTEN__)
+#elif MYTETRIS_BUILD_SIV3D
   return true;
-#endif  // defined DXLIB_COMPILE
+#endif  // MYTETRIS_BUILD_DXLIB
 }
 
-#if defined DXLIB_COMPILE
+#if MYTETRIS_BUILD_DXLIB
 int TextureView::GetWidth() const {
   int width = 0, height = 0;
   if (DxLib::GetGraphSize(handle_, &width, &height) >= 0) {
@@ -38,7 +40,7 @@ int TextureView::GetHeight() const {
   return 0;
 }
 
-#elif defined SIV3D_COMPILE || defined(__EMSCRIPTEN__)
+#elif MYTETRIS_BUILD_SIV3D
 
 int TextureView::GetWidth() const {
   s3d::String path{handle_.begin(), handle_.end()};
@@ -50,7 +52,7 @@ int TextureView::GetHeight() const {
   return s3d::TextureAsset(path).height();
 }
 
-#endif  // defined DXLIB_COMPILE
+#endif  // MYTETRIS_BUILD_DXLIB
 
 void TextureView::Draw(const float x, const float y,
                        const RenderAnchor anchor) const {
@@ -60,18 +62,18 @@ void TextureView::Draw(const float x, const float y,
 void TextureView::DrawAlpha(const float x, const float y,
                             const RenderAnchor anchor,
                             const float alpha) const {
-#if defined DXLIB_COMPILE
+#if MYTETRIS_BUILD_DXLIB
   const int alpha_ = static_cast<int>(alpha * 255);
   DxLib::SetDrawBlendMode(DX_BLENDMODE_ALPHA, alpha_);
   Draw(x, y, anchor);
   DxLib::SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
-#elif defined SIV3D_COMPILE || defined(__EMSCRIPTEN__)
+#elif MYTETRIS_BUILD_SIV3D
   const s3d::String path{handle_.begin(), handle_.end()};
   const auto [render_x, render_y] = GetRenderPos(anchor);
 
   s3d::TextureAsset(path).drawAt(s3d::Vec2(x + render_x, y + render_y),
                                  ColorF{1.0, static_cast<double>(alpha)});
-#endif  // defined DXLIB_COMPILE
+#endif  // MYTETRIS_BUILD_DXLIB
 }
 
 void TextureView::DrawRotated(const float x, const float y,
@@ -82,27 +84,27 @@ void TextureView::DrawRotated(const float x, const float y,
   }
   const auto [render_x, render_y] = GetRenderPos(anchor);
 
-#if defined DXLIB_COMPILE
+#if MYTETRIS_BUILD_DXLIB
   DxLib::DrawRotaGraphF(x + render_x * ex, y + render_y * ex, ex, angle,
                         handle_, TRUE);
-#elif defined SIV3D_COMPILE || defined(__EMSCRIPTEN__)
+#elif MYTETRIS_BUILD_SIV3D
   s3d::String path{handle_.begin(), handle_.end()};
   s3d::TextureAsset(path)
       .resized(GetWidth() * ex, GetHeight() * ex)
       .rotated(s3d::Math::ToRadians(angle))
       .drawAt(s3d::Vec2(x + render_x * ex, y + render_y * ex));
-#endif  // defined DXLIB_COMPILE
+#endif  // MYTETRIS_BUILD_DXLIB
 }
 
 void TextureView::DrawRotatedAlpha(const float x, const float y,
                                    const RenderAnchor anchor, const float ex,
                                    const float angle, const float alpha) const {
-#if defined DXLIB_COMPILE
+#if MYTETRIS_BUILD_DXLIB
   const int alpha_ = static_cast<int>(alpha * 255);
   DxLib::SetDrawBlendMode(DX_BLENDMODE_ALPHA, alpha_);
   DrawRotated(x, y, anchor, ex, angle);
   DxLib::SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
-#elif defined SIV3D_COMPILE || defined(__EMSCRIPTEN__)
+#elif MYTETRIS_BUILD_SIV3D
   const s3d::String path{handle_.begin(), handle_.end()};
   const auto [render_x, render_y] = GetRenderPos(anchor);
 

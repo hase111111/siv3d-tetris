@@ -91,6 +91,7 @@
   <ItemGroup>
     <ClInclude Include="..\src\battle_announce.h" />
     <ClInclude Include="..\src\battle_scene.h" />
+    <ClInclude Include="..\src\build_config.h" />
     <ClInclude Include="..\src\broken_block_renderer.h" />
     <ClInclude Include="..\src\calc_util.h" />
     <ClInclude Include="..\src\debug_scene.h" />

@@ -1,7 +1,9 @@
-﻿#ifndef SIV3D_TOUCH_H_
+﻿#include "build_config.h"
+
+#ifndef SIV3D_TOUCH_H_
 #define SIV3D_TOUCH_H_
 
-#if defined(__EMSCRIPTEN__)
+#if MYTETRIS_BUILD_SIV3D_WEB
 
 #include <Siv3D.hpp>
 
@@ -39,6 +41,6 @@ inline Array<TouchInfo> GetMyTouches() {
   return result;
 }
 
-#endif  // defined(__EMSCRIPTEN__)
+#endif  // MYTETRIS_BUILD_SIV3D_WEB
 
 #endif  // SIV3D_TOUCH_H_

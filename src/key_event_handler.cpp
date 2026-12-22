@@ -1,10 +1,12 @@
+#include "build_config.h"
+
 #include "key_event_handler.h"
 
-#if defined DXLIB_COMPILE
+#if MYTETRIS_BUILD_DXLIB
 #include <DxLib.h>
-#elif defined SIV3D_COMPILE || defined(__EMSCRIPTEN__)
+#elif MYTETRIS_BUILD_SIV3D
 #include <Siv3D.hpp>
-#endif  // defined DXLIB_COMPILE
+#endif  // MYTETRIS_BUILD_DXLIB
 
 #include "my_assert.h"
 #include "touch_pad_addon.h"
@@ -24,7 +26,7 @@ KeyEventHandler::KeyEventHandler(
   }
 }
 
-#if defined DXLIB_COMPILE
+#if MYTETRIS_BUILD_DXLIB
 void KeyEventHandler::Update() {
   char now_key_status[kKeyNum];
   GetHitKeyStateAll(now_key_status);  // 今のキーの入力状態を取得．
@@ -50,7 +52,7 @@ void KeyEventHandler::Update() {
     }
   }
 }
-#elif defined SIV3D_COMPILE || defined(__EMSCRIPTEN__)
+#elif MYTETRIS_BUILD_SIV3D
 
 static s3d::Input ToInput(const KeyHandle handle) {
   switch (handle) {
@@ -219,11 +221,11 @@ int KeyEventHandler::GetPressingCount(const KeyGroup group) const {
   }
 
   // TouchPadアドオンを取得する.
-#if defined(SIV3D_COMPILE) || defined(__EMSCRIPTEN__)
+#if MYTETRIS_BUILD_SIV3D
   if (const int cnt = TouchPadAddon::pressedCount(group); 0 < cnt) {
     return cnt;
   }
-#endif  // defined(SIV3D_COMPILE) || defined(__EMSCRIPTEN__)
+#endif  // MYTETRIS_BUILD_SIV3D
 
   return key_pressing_counter_[cast_code];
 }

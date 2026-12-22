@@ -1,5 +1,7 @@
 #pragma once
 
+#include "build_config.h"
+
 #include <tuple>
 
 #include "texture.h"
@@ -15,11 +17,11 @@ class TextureView final {
 
   bool IsValid() const;
 
-#if defined DXLIB_COMPILE
+#if MYTETRIS_BUILD_DXLIB
   inline int GetRawHandle() const { return handle_; }
-#elif defined SIV3D_COMPILE || defined(__EMSCRIPTEN__)
+#elif MYTETRIS_BUILD_SIV3D
   inline const std::string& GetRawHandle() const { return handle_; }
-#endif  // defined DXLIB_COMPILE
+#endif  // MYTETRIS_BUILD_DXLIB
 
   int GetWidth() const;
 
@@ -38,11 +40,11 @@ class TextureView final {
  private:
   std::tuple<int, int> GetRenderPos(RenderAnchor anchor) const;
 
-#if defined DXLIB_COMPILE
+#if MYTETRIS_BUILD_DXLIB
   const int handle_;
-#elif defined SIV3D_COMPILE || defined(__EMSCRIPTEN__)
+#elif MYTETRIS_BUILD_SIV3D
   const std::string handle_;
-#endif  // defined DXLIB_COMPILE
+#endif  // MYTETRIS_BUILD_DXLIB
 };
 
 }  // namespace mytetris

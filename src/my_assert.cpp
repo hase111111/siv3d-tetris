@@ -1,8 +1,10 @@
+#include "build_config.h"
+
 #include "my_assert.h"
 
-#if defined DXLIB_COMPILE
+#if MYTETRIS_BUILD_DXLIB
 #include <DxLib.h>
-#elif defined SIV3D_COMPILE || defined(__EMSCRIPTEN__)
+#elif MYTETRIS_BUILD_SIV3D
 #include <Siv3D.hpp>
 #endif
 
@@ -101,7 +103,7 @@ static std::string CollapseTemplate(const std::string& func_name) {
   return result;
 }
 
-#if defined DXLIB_COMPILE
+#if MYTETRIS_BUILD_DXLIB
 
 bool IsInitialized() { return DxLib_IsInit() == TRUE; }
 
@@ -146,7 +148,7 @@ void ErrorAssert(const std::string& conditional_expression,
   exit(99);
 }
 
-#elif defined SIV3D_COMPILE
+#elif MYTETRIS_BUILD_SIV3D_DESKTOP
 
 bool IsInitialized() { return true; }
 

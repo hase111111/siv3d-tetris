@@ -115,6 +115,7 @@
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="..\..\src\build_config.h" />
     <ClCompile Include="..\..\src\battle_announce.cpp" />
     <ClCompile Include="..\..\src\battle_scene.cpp" />
     <ClCompile Include="..\..\src\broken_block_renderer.cpp" />

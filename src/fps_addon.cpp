@@ -1,8 +1,10 @@
+#include "build_config.h"
+
 #include "fps_addon.h"
 
 #include "my_assert.h"
 
-#if defined(SIV3D_COMPILE) || defined(__EMSCRIPTEN__)
+#if MYTETRIS_BUILD_SIV3D
 
 namespace mytetris {
 
@@ -12,7 +14,7 @@ FpsAddon::FpsAddon(const int32 target_fps)
   DEBUG_ASSERT(target_fps > 0, "target_fps ÇÕê≥ÇÃílÇ≈Ç†ÇÈïKóvÇ™Ç†ÇËÇ‹Ç∑.");
 }
 
-#if defined(__EMSCRIPTEN__)
+#if MYTETRIS_BUILD_SIV3D_WEB
 bool FpsAddon::update() {
   InternalUpdate();
   return true;
@@ -22,7 +24,7 @@ bool FpsAddon::update() {
 
 void FpsAddon::postPresent() { InternalUpdate(); }
 
-#endif  // defined(__EMSCRIPTEN__)
+#endif  // MYTETRIS_BUILD_SIV3D_WEB
 
 std::chrono::steady_clock::duration FpsAddon::FpsToOneFrameDuration(
     const int32 target_fps) {
@@ -38,4 +40,4 @@ void FpsAddon::InternalUpdate() {
 
 }  // namespace mytetris
 
-#endif  // defined(SIV3D_COMPILE) || defined(__EMSCRIPTEN__)
+#endif  // MYTETRIS_BUILD_SIV3D

@@ -1,10 +1,12 @@
+#include "build_config.h"
+
 #include "font.h"
 
-#if defined DXLIB_COMPILE
+#if MYTETRIS_BUILD_DXLIB
 #include <DxLib.h>
-#elif defined SIV3D_COMPILE || defined(__EMSCRIPTEN__)
+#elif MYTETRIS_BUILD_SIV3D
 #include <Siv3D.hpp>
-#endif  // defined DXLIB_COMPILE
+#endif  // MYTETRIS_BUILD_DXLIB
 
 #include "font_view.h"
 #include "my_assert.h"
@@ -14,7 +16,7 @@ namespace mytetris {
 
 int Font::count_{0};
 
-#if defined DXLIB_COMPILE
+#if MYTETRIS_BUILD_DXLIB
 
 Font::Font(const std::string& file_name)
     : handle_(DxLib::LoadFontDataToHandle(file_name.c_str(), 1)),
@@ -39,7 +41,7 @@ void Font::Draw(const float x, const float y, const RenderAnchor anchor,
 
 FontView Font::GetView() const { return FontView{*this}; }
 
-#elif defined SIV3D_COMPILE || defined(__EMSCRIPTEN__)
+#elif MYTETRIS_BUILD_SIV3D
 
 Font::Font(const std::string& file_name, const int font_size)
     : handle_(file_name.c_str()), font_size_(font_size) {
@@ -67,7 +69,7 @@ void Font::Draw(const float x, const float y, const RenderAnchor anchor,
 
 FontView Font::GetView() const { return FontView{*this, font_size_}; }
 
-#endif  // defined DXLIB_COMPILE
+#endif  // MYTETRIS_BUILD_DXLIB
 
 std::tuple<int, int> Font::GetRenderPos(const RenderAnchor anchor,
                                         const int width,

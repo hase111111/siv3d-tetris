@@ -1,5 +1,7 @@
 #pragma once
 
+#include "build_config.h"
+
 #include <memory>
 #include <string>
 #include <tuple>
@@ -16,9 +18,9 @@ class Texture final {
   Texture() = delete;
   Texture(const std::string &file_name);
 
-#if defined DXLIB_COMPILE
+#if MYTETRIS_BUILD_DXLIB
   Texture(int raw_handle);
-#endif  // defined DXLIB_COMPILE
+#endif  // MYTETRIS_BUILD_DXLIB
 
   Texture(const Texture &) = delete;
   Texture &operator=(const Texture &) = delete;
@@ -26,11 +28,11 @@ class Texture final {
   ~Texture();
 
   //! @todo friend ä÷êîÇ…Ç∑Ç◊Ç´.
-#if defined DXLIB_COMPILE
+#if MYTETRIS_BUILD_DXLIB
   inline int GetRawHandle() const { return handle_; }
-#elif defined SIV3D_COMPILE || defined(__EMSCRIPTEN__)
+#elif MYTETRIS_BUILD_SIV3D
   inline const std::string &GetRawHandle() const { return handle_; }
-#endif  // defined DXLIB_COMPILE
+#endif  // MYTETRIS_BUILD_DXLIB
 
   int GetWidth() const;
 
@@ -48,20 +50,20 @@ class Texture final {
  private:
   std::tuple<int, int> GetRenderPos(RenderAnchor anchor) const;
 
-#if defined DXLIB_COMPILE
+#if MYTETRIS_BUILD_DXLIB
   const int handle_;
-#elif defined SIV3D_COMPILE || defined(__EMSCRIPTEN__)
+#elif MYTETRIS_BUILD_SIV3D
   const std::string handle_;
-#endif  // defined DXLIB_COMPILE
+#endif  // MYTETRIS_BUILD_DXLIB
 
   static int count_;
 };
 
-#if defined DXLIB_COMPILE
+#if MYTETRIS_BUILD_DXLIB
 std::vector<std::unique_ptr<Texture>> LoadDivideGraph(const std::string path,
                                                       int x_num, int y_num,
                                                       int all_num, int x_size,
                                                       int y_size);
-#endif  // defined DXLIB_COMPILE
+#endif  // MYTETRIS_BUILD_DXLIB
 
 }  // namespace mytetris

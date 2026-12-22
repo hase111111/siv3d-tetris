@@ -1,21 +1,23 @@
-#if defined(DXLIB_COMPILE)
+#include "build_config.h"
+
+#if MYTETRIS_BUILD_DXLIB
 #include <Dxlib.h>
-#elif defined(SIV3D_COMPILE) || defined(__EMSCRIPTEN__)
+#elif MYTETRIS_BUILD_SIV3D
 #include <Siv3D.hpp>
-#endif  // defined(SIV3D_COMPILE) || defined(__EMSCRIPTEN__)
+#endif  // MYTETRIS_BUILD_SIV3D
 
 #include "log_print.h"
 
 namespace mytetris::internal {
 
 void LogPrintInternal::PrintString(const std::string str) {
-#if defined(DXLIB_COMPILE)
+#if MYTETRIS_BUILD_DXLIB
   setPrintColorDx(GetColor(255, 0, 0), GetColor(0, 255, 0));
   printfDx("%s", str.c_str());
-#elif defined(SIV3D_COMPILE)
+#elif MYTETRIS_BUILD_SIV3D_DESKTOP
   s3d::String s3d_str = s3d::String{str.begin(), str.end()};
   s3d::Print << s3d_str;
-#endif  //! defined(DXLIB_COMPILE)
+#endif  //! MYTETRIS_BUILD_DXLIB
 }
 
 }  // namespace mytetris::internal

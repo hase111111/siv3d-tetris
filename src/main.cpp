@@ -5,7 +5,9 @@
 //! Released under the MIT license
 //! https://opensource.org/licenses/mit-license.php
 
-#if defined DXLIB_COMPILE
+#include "build_config.h"
+
+#if MYTETRIS_BUILD_DXLIB
 #include <DxLib.h>
 
 #include "error_box.h"
@@ -32,13 +34,13 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance,
   return 0;
 }
 
-#elif defined SIV3D_COMPILE || defined(__EMSCRIPTEN__)
+#elif MYTETRIS_BUILD_SIV3D
 
 #include <Siv3D.hpp>
 
 #include "system_main.h"
 
-#if defined(__EMSCRIPTEN__)
+#if MYTETRIS_BUILD_SIV3D_WEB
 #include "siv3d_touch.h"
 
 EM_JS(void, setupMultiTouchHandler, (), {
@@ -58,15 +60,15 @@ EM_JS(void, setupMultiTouchHandler, (), {
   canvas.addEventListener("touchend", updateTouches, false);
 });
 
-#endif  // defined(__EMSCRIPTEN__)
+#endif  // MYTETRIS_BUILD_SIV3D_WEB
 
 void Main() {
   using mytetris::SystemMain;
 
-#if defined(__EMSCRIPTEN__)
+#if MYTETRIS_BUILD_SIV3D_WEB
   // JavaScriptのタッチイベントハンドラをセットアップ
   setupMultiTouchHandler();
-#endif  // defined(__EMSCRIPTEN__)
+#endif  // MYTETRIS_BUILD_SIV3D_WEB
 
   SystemMain system_main;
 

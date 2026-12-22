@@ -1,10 +1,12 @@
-#if defined SIV3D_COMPILE || defined(__EMSCRIPTEN__)
+#include "build_config.h"
+
+#if MYTETRIS_BUILD_SIV3D
 
 #include "touch_pad_addon.h"
 
-#if defined(__EMSCRIPTEN__)
+#if MYTETRIS_BUILD_SIV3D_WEB
 #include "siv3d_touch.h"
-#endif  // defined(__EMSCRIPTEN__)
+#endif  // MYTETRIS_BUILD_SIV3D_WEB
 
 namespace mytetris {
 
@@ -97,14 +99,14 @@ void TouchPadAddon::Init() {
   return;
 }
 
-#if defined(__EMSCRIPTEN__)
+#if MYTETRIS_BUILD_SIV3D_WEB
 bool TouchPadAddon::update() {
   updateInput();
   return true;
 }
 #else
 void TouchPadAddon::postPresent() { updateInput(); }
-#endif  // defined(__EMSCRIPTEN__)
+#endif  // MYTETRIS_BUILD_SIV3D_WEB
 
 void TouchPadAddon::updateInput() {
   if (!is_active_) {
@@ -124,7 +126,7 @@ void TouchPadAddon::updateInput() {
     return;
   }
 
-#if defined(__EMSCRIPTEN__)
+#if MYTETRIS_BUILD_SIV3D_WEB
   // É^ÉbÉ`èÓïÒÇéÊìæ.
   auto touches = GetMyTouches();
   const auto mouse_pos = Cursor::PosF();
@@ -179,7 +181,7 @@ void TouchPadAddon::updateInput() {
       b.pressed_cnt = 0;
     }
   }
-#endif  // defined(__EMSCRIPTEN__)
+#endif  // MYTETRIS_BUILD_SIV3D_WEB
 }
 
 void TouchPadAddon::draw() const {
@@ -215,4 +217,4 @@ int TouchPadAddon::pressedCount(KeyGroup key) {
 
 }  // namespace mytetris
 
-#endif  // defined SIV3D_COMPILE || defined(__EMSCRIPTEN__)
+#endif  // MYTETRIS_BUILD_SIV3D

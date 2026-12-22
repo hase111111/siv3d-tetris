@@ -4,11 +4,13 @@
 //! Released under the MIT license
 //! https://opensource.org/licenses/mit-license.php
 
+#include "build_config.h"
+
 #include "system_main.h"
 
-#if defined DXLIB_COMPILE
+#if MYTETRIS_BUILD_DXLIB
 #include <DxLib.h>
-#elif defined SIV3D_COMPILE || defined(__EMSCRIPTEN__)
+#elif MYTETRIS_BUILD_SIV3D
 #include <Siv3D.hpp>
 #endif
 
@@ -17,7 +19,7 @@
 
 namespace mytetris {
 
-#if defined DXLIB_COMPILE
+#if MYTETRIS_BUILD_DXLIB
 
 bool SystemMain::Initialize() {
   // 設定ファイルを読み込む．
@@ -90,7 +92,7 @@ void SystemMain::Main() const {
   }
 }
 
-#elif defined SIV3D_COMPILE || defined(__EMSCRIPTEN__)
+#elif MYTETRIS_BUILD_SIV3D
 
 bool SystemMain::Initialize() {
   game_setting_record_ptr_ = std::make_shared<GameSettingRecord>();
@@ -103,7 +105,7 @@ bool SystemMain::Initialize() {
   // ウィンドウの背景色を設定する．
   Scene::SetBackground(ColorF{0.0f, 0.0f, 0.0f});
 
-#if !defined __EMSCRIPTEN__
+#if !MYTETRIS_BUILD_SIV3D_WEB
   Graphics::SetVSyncEnabled(false);
 #endif
 
